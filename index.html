@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<title>Fruits & Snake</title>
+	<meta name="description" content="A cozy arcade snake game with power-ups, levels, and obstacles.">
+	<meta name="theme-color" content="#ef5b4f">
+	<link rel="manifest" href="manifest.json">
+	<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+	<link rel="apple-touch-icon" href="icon-192.png">
+	<link rel="stylesheet" href="game.css">
+</head>
+<body>
+	<main class="game-shell">
+		<header class="game-header">
+			<div>
+				<p class="eyebrow">ARCADE / 01</p>
+				<h1>Fruits & Snake</h1>
+			</div>
+			<div class="header-right">
+				<button id="sound-toggle" class="icon-button" type="button" aria-pressed="true" aria-label="Toggle sound">🔊</button>
+				<div class="score-panel" aria-live="polite">
+					<span>Score</span>
+					<strong id="score">0</strong>
+					<small id="combo">COMBO x1</small>
+				</div>
+			</div>
+		</header>
+
+		<section class="game-card" aria-label="Snake game">
+			<div class="status-row">
+				<span id="status">Use the arrow keys to move</span>
+				<span class="status-right">
+					<button id="pause-button" class="text-button" type="button" hidden>Pause</button>
+					<span class="best-score">Best <strong id="best-score">0</strong></span>
+				</span>
+			</div>
+			<div class="board-wrap">
+				<canvas id="game-board" width="600" height="600" aria-label="Snake game board"></canvas>
+
+				<div id="level-banner" class="level-banner" hidden></div>
+
+				<div id="start-screen" class="overlay-screen">
+					<p class="eyebrow">ARCADE / 01</p>
+					<h2>Ready to grow?</h2>
+					<p>Guide the snake, chain fruit for combo bonuses, and dodge whatever the garden throws at you.</p>
+					<ul class="legend-list">
+						<li><i class="sprite sprite-apple" aria-hidden="true"></i><span><strong>Apple</strong> — +1 length, builds combo</span></li>
+						<li><i class="sprite sprite-meat" aria-hidden="true"></i><span><strong>Meat</strong> — +5 length, builds combo</span></li>
+						<li><i class="sprite sprite-carrot" aria-hidden="true"></i><span><strong>Carrot</strong> — big score bonus, fades fast</span></li>
+						<li><i class="sprite sprite-poison" aria-hidden="true"></i><span><strong>Poison</strong> — −10 score, resets combo</span></li>
+						<li><i class="sprite sprite-red-bottle" aria-hidden="true"></i><span><strong>Red potion</strong> — −5 length</span></li>
+						<li><i class="sprite sprite-blue-bottle" aria-hidden="true"></i><span><strong>Blue potion</strong> — attracts apples</span></li>
+						<li><i class="sprite sprite-green-bottle" aria-hidden="true"></i><span><strong>Green potion</strong> — slows time</span></li>
+						<li><i class="sprite sprite-shield" aria-hidden="true"></i><span><strong>Gold potion</strong> — brief shield</span></li>
+					</ul>
+					<p class="hint-line">Level 3 and up, hedges start growing in the garden. Watch your tail.</p>
+					<button id="start-button" class="primary-button" type="button">Play</button>
+				</div>
+
+				<div id="pause-screen" class="overlay-screen" hidden>
+					<p class="eyebrow">PAUSED</p>
+					<h2>Catch your breath.</h2>
+					<button id="resume-button" class="primary-button" type="button">Resume</button>
+				</div>
+
+				<div id="game-over" class="game-over" hidden>
+					<p class="eyebrow">ROUND COMPLETE</p>
+					<h2 id="game-over-title">Nice run.</h2>
+					<p>You scored <strong id="final-score">0</strong> points.</p>
+					<p id="new-best-badge" class="new-best-badge" hidden>New best score!</p>
+					<p class="run-stats">Best combo <strong id="final-combo">x1</strong> <span aria-hidden="true">/</span> Level <strong id="final-level">1</strong></p>
+					<button id="restart-button" class="primary-button" type="button">Play again</button>
+				</div>
+			</div>
+			<div class="powerup-bar">
+				<span><i class="sprite sprite-apple" aria-hidden="true"></i> +1 length</span>
+				<span><i class="sprite sprite-meat" aria-hidden="true"></i> +5 length</span>
+				<span><i class="sprite sprite-carrot" aria-hidden="true"></i> bonus score</span>
+				<span><i class="sprite sprite-poison" aria-hidden="true"></i> -10 score</span>
+				<span><i class="sprite sprite-red-bottle" aria-hidden="true"></i> -5 length</span>
+				<span><i class="sprite sprite-blue-bottle" aria-hidden="true"></i> attracts apples</span>
+				<span><i class="sprite sprite-green-bottle" aria-hidden="true"></i> slows you</span>
+				<span><i class="sprite sprite-shield" aria-hidden="true"></i> shield</span>
+			</div>
+			<div class="controls" aria-label="Touch controls">
+				<button class="control up" data-direction="up" aria-label="Move up">&#8593;</button>
+				<button class="control left" data-direction="left" aria-label="Move left">&#8592;</button>
+				<button class="control down" data-direction="down" aria-label="Move down">&#8595;</button>
+				<button class="control right" data-direction="right" aria-label="Move right">&#8594;</button>
+			</div>
+		</section>
+
+		<footer><span>Eat fruit. Grow longer. Stay sharp.</span><span>WASD / ARROWS / SWIPE</span></footer>
+	</main>
+	<script src="game.js"></script>
+</body>
+</html>
